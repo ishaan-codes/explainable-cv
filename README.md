@@ -55,7 +55,12 @@ To address this, we propose evaluating the robustness of saliency maps under sem
 - **Quantitative Metrics**: Attention Rollout achieved an Insertion AUC of 0.9414, a Deletion AUC of 0.8196, and an Entropy of 8.9458 (outperforming Integrated Gradients' Entropy of 9.6654).
 - **Semantic Consistency**: Our novel Semantic Consistency Score (SCS) evaluated Attention Rollout at 0.9985, proving the method's robustness against semantic-preserving OOD perturbations.
 
-## 6. Limitations and Future Directions
+## 6. Assumptions, Limitations, and Future Directions
+### 6.1 Assumptions
+- It was assumed that the provided X-ray images, despite varying resolutions, could be standardized to 224x224 without losing critical pathological features.
+- It was assumed that the pre-trained ImageNet weights would transfer well to grayscale medical imagery.
+
+### 6.2 Limitations and Future Work
 - **Dataset Size**: The limited dataset size may lead to overfitting. Future work should incorporate larger, more diverse datasets.
 - **Explainability Comparison**: While Attention Rollout provided excellent results for the Vision Transformer, future iterations could compare its efficacy against a CNN-based Grad-CAM pipeline.
 
@@ -64,6 +69,12 @@ To address this, we propose evaluating the robustness of saliency maps under sem
 2. Install dependencies: `pip install -r requirements.txt`.
 3. Download the dataset into the `dataset/` directory.
 4. Run `python main.py` to train the model, generate explainability metrics, and output the visualizations to the `output/` directory.
+
+## 8. External Resources Used
+- **PyTorch & Torchvision**: For deep learning framework and dataset loading.
+- **Timm**: For accessing state-of-the-art Vision Transformer architectures (`vit_base_patch16_224`).
+- **Captum**: For implementing the Integrated Gradients baseline.
+- **Scikit-learn**: For robust calculation of classification metrics.
 
 ## References
 1. Selvaraju, R. R. et al. "Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization." ICCV (2017).
