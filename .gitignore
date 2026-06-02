@@ -3,3 +3,5 @@ dataset/
 __pycache__/
 output/*.pth
 .env
+report.docx
+~$*.docx
